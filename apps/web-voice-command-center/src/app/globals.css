@@ -1,0 +1,465 @@
+@import "tailwindcss";
+@import "@vetaui/foundations/css";
+@import "@vetaui/foundations/reset";
+
+@theme inline {
+  --font-sans: var(--font-sans), "Rajdhani", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-orbitron), "Orbitron", ui-sans-serif, sans-serif;
+  --font-mono: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+
+  /* F.R.I.D.A.Y. — HUD Stark */
+  --friday-bg: #06080c;
+  --friday-surface: #0c1018;
+  --friday-panel: #0f1520;
+  --friday-elevated: #141c28;
+  --friday-border: #1e3a52;
+  --friday-border-glow: #00d4ff44;
+  --friday-cyan: #00d4ff;
+  --friday-cyan-dim: #0099bb;
+  --friday-gold: #f5c542;
+  --friday-gold-dim: #c9a227;
+  --friday-danger: #ff4d6a;
+  --friday-success: #3dffa8;
+  --friday-muted: #5a7088;
+  --friday-fg: #e8f4fc;
+  --friday-fg-soft: #9eb8cc;
+
+  --voice-bg: var(--friday-bg);
+  --voice-surface: var(--friday-panel);
+  --voice-elevated: var(--friday-elevated);
+  --voice-border: var(--friday-border);
+  --voice-border-soft: #152030;
+  --voice-accent: var(--friday-cyan);
+  --voice-accent-subtle: color-mix(in oklch, var(--friday-cyan) 12%, var(--friday-panel));
+  --voice-muted: var(--friday-muted);
+  --voice-fg-soft: var(--friday-fg-soft);
+}
+
+html[data-theme="dark"] {
+  --veta-primary: var(--friday-cyan);
+  --veta-primary-fg: #06080c;
+  --veta-bg: var(--friday-bg);
+  --veta-bg-subtle: var(--friday-surface);
+  --veta-bg-muted: var(--friday-elevated);
+  --veta-border: var(--friday-border);
+  --veta-fg: var(--friday-fg);
+  --veta-fg-muted: var(--friday-fg-soft);
+  --veta-fg-subtle: var(--friday-muted);
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--friday-bg);
+  color: var(--friday-fg);
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+}
+
+.text-label {
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--friday-cyan-dim);
+}
+
+/* —— Shell HUD —— */
+.friday-shell {
+  position: relative;
+  min-height: 100dvh;
+  isolation: isolate;
+  background: var(--friday-bg);
+}
+
+.friday-shell::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, color-mix(in oklch, var(--friday-cyan) 18%, transparent), transparent 55%),
+    radial-gradient(ellipse 40% 30% at 100% 50%, color-mix(in oklch, var(--friday-gold) 6%, transparent), transparent),
+    var(--friday-bg);
+  pointer-events: none;
+}
+
+.friday-shell::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.04;
+  background-image:
+    linear-gradient(var(--friday-cyan) 1px, transparent 1px),
+    linear-gradient(90deg, var(--friday-cyan) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+}
+
+.friday-scanline {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    color-mix(in oklch, var(--friday-cyan) 3%, transparent) 2px,
+    color-mix(in oklch, var(--friday-cyan) 3%, transparent) 4px
+  );
+  opacity: 0.35;
+}
+
+/* —— HUD panels —— */
+.hud-panel {
+  position: relative;
+  background: color-mix(in oklch, var(--friday-panel) 92%, transparent);
+  border: 1px solid var(--friday-border);
+  border-radius: 2px;
+  box-shadow:
+    0 0 24px color-mix(in oklch, var(--friday-cyan) 8%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--friday-cyan) 12%, transparent);
+}
+
+.hud-panel::before,
+.hud-panel::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--friday-cyan);
+  border-style: solid;
+  opacity: 0.7;
+}
+
+.hud-panel::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.hud-panel::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.voice-card,
+.hud-panel {
+  /* alias */
+}
+
+.voice-sidebar {
+  border-right: 1px solid var(--friday-border);
+  background: color-mix(in oklch, var(--friday-surface) 95%, transparent);
+}
+
+.friday-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--friday-border);
+  background: color-mix(in oklch, var(--friday-surface) 90%, transparent);
+}
+
+/* —— Arc reactor orb —— */
+.friday-orb {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.friday-orb__ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklch, var(--friday-cyan) 40%, transparent);
+}
+
+.friday-orb__ring--1 {
+  inset: -8px;
+  animation: friday-spin 12s linear infinite;
+}
+
+.friday-orb__ring--2 {
+  inset: -16px;
+  border-style: dashed;
+  opacity: 0.5;
+  animation: friday-spin 20s linear infinite reverse;
+}
+
+.friday-orb__core {
+  display: flex;
+  width: 5.5rem;
+  height: 5.5rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    var(--friday-cyan),
+    var(--friday-cyan-dim) 45%,
+    #0a1520 70%
+  );
+  box-shadow:
+    0 0 40px color-mix(in oklch, var(--friday-cyan) 55%, transparent),
+    0 0 80px color-mix(in oklch, var(--friday-cyan) 25%, transparent),
+    inset 0 0 20px color-mix(in oklch, white 30%, transparent);
+  color: #06080c;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.friday-orb[data-active="true"] .friday-orb__core {
+  animation: friday-pulse 2s ease-in-out infinite;
+}
+
+.friday-orb__core--idle {
+  background: radial-gradient(circle at 35% 35%, #1a3040, #0c1520 60%, #080c10);
+  box-shadow: 0 0 20px color-mix(in oklch, var(--friday-cyan) 20%, transparent);
+  color: var(--friday-cyan);
+}
+
+@keyframes friday-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes friday-pulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 40px color-mix(in oklch, var(--friday-cyan) 55%, transparent),
+      0 0 60px color-mix(in oklch, var(--friday-cyan) 30%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 55px color-mix(in oklch, var(--friday-cyan) 70%, transparent),
+      0 0 100px color-mix(in oklch, var(--friday-gold) 20%, transparent);
+  }
+}
+
+/* —— Status chips —— */
+.friday-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid var(--friday-border);
+  border-radius: 2px;
+  background: var(--friday-elevated);
+}
+
+.friday-status[data-state="online"] {
+  border-color: var(--friday-cyan);
+  color: var(--friday-cyan);
+  box-shadow: 0 0 12px color-mix(in oklch, var(--friday-cyan) 25%, transparent);
+}
+
+.friday-status[data-state="listening"] {
+  border-color: var(--friday-gold);
+  color: var(--friday-gold);
+}
+
+.friday-status__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.friday-status[data-state="listening"] .friday-status__dot {
+  animation: friday-pulse 1s ease-in-out infinite;
+}
+
+/* —— Quick commands HUD —— */
+.friday-cmd {
+  border: 1px solid var(--friday-border);
+  border-radius: 2px;
+  padding: 0.4rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--friday-fg-soft);
+  background: var(--friday-elevated);
+  transition: all 0.15s ease;
+}
+
+.friday-cmd:hover:not(:disabled) {
+  border-color: var(--friday-cyan);
+  color: var(--friday-cyan);
+  box-shadow: 0 0 16px color-mix(in oklch, var(--friday-cyan) 20%, transparent);
+}
+
+.friday-cmd:disabled {
+  opacity: 0.35;
+}
+
+.friday-input {
+  min-height: 44px;
+  flex: 1;
+  border: 1px solid var(--friday-border);
+  border-radius: 2px;
+  background: var(--friday-elevated);
+  padding: 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--friday-fg);
+  outline: none;
+}
+
+.friday-input:focus {
+  border-color: var(--friday-cyan);
+  box-shadow: 0 0 0 1px color-mix(in oklch, var(--friday-cyan) 40%, transparent);
+}
+
+.friday-input::placeholder {
+  color: var(--friday-muted);
+}
+
+/* —— Transcript FRIDAY —— */
+.transcript-scroll {
+  scroll-behavior: smooth;
+}
+
+.transcript-row {
+  list-style: none;
+  position: relative;
+  padding: 0.85rem 1rem 0.85rem 1.1rem;
+  border-left: 2px solid transparent;
+  transition: background 0.15s ease;
+}
+
+.transcript-row--user {
+  margin-left: 1rem;
+  background: color-mix(in oklch, var(--friday-cyan) 8%, var(--friday-panel));
+  border-left-color: var(--friday-cyan);
+}
+
+.transcript-row--assistant {
+  margin-right: 1rem;
+  background: color-mix(in oklch, var(--friday-gold) 5%, var(--friday-panel));
+  border-left-color: var(--friday-gold-dim);
+}
+
+.transcript-row--system {
+  text-align: center;
+  padding: 0.4rem;
+  font-size: 0.6875rem;
+  color: var(--friday-muted);
+  border-left: none;
+}
+
+.transcript-row__role {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--friday-cyan);
+}
+
+.transcript-row--assistant .transcript-row__role {
+  color: var(--friday-gold);
+}
+
+.transcript-row__text {
+  margin: 0.35rem 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--friday-fg);
+}
+
+.transcript-row--assistant .transcript-row__text {
+  color: var(--friday-fg-soft);
+}
+
+.transcript-row[data-streaming="true"] {
+  box-shadow: inset 0 0 20px color-mix(in oklch, var(--friday-cyan) 8%, transparent);
+}
+
+.transcript-cursor {
+  color: var(--friday-cyan);
+  animation: blink 0.8s step-end infinite;
+}
+
+.transcript-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  font-family: var(--font-display);
+  font-size: 0.5625rem;
+  letter-spacing: 0.2em;
+  color: var(--friday-muted);
+}
+
+.transcript-divider::before,
+.transcript-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--friday-border), transparent);
+}
+
+.kpi-hud {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .kpi-hud {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.kpi-hud__item {
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--friday-border);
+  border-radius: 2px;
+  background: var(--friday-panel);
+}
+
+.kpi-hud__value {
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--friday-fg);
+}
+
+.animate-fade-up {
+  animation: fade-up 0.45s ease-out both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.touch-target {
+  min-width: 44px;
+  min-height: 44px;
+}

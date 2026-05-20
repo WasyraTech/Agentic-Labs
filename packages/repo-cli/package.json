@@ -1,0 +1,20 @@
+{
+  "name": "@agentic-labs/repo-cli",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lab 03 — CLI para operar el monorepo Agentic Labs",
+  "type": "module",
+  "bin": {
+    "agentic-labs": "./dist/cli.js"
+  },
+  "main": "./dist/cli.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "node --watch dist/cli.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

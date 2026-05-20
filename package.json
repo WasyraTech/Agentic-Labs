@@ -1,0 +1,26 @@
+{
+  "name": "agentic-labs",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Agentic Labs — MVP demos: Delivery Squad, Voice Command Center, Repo CLI",
+  "scripts": {
+    "dev": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/dev.ps1 -Lab delivery",
+    "dev:delivery": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/dev.ps1 -Lab delivery",
+    "dev:voice": "powershell -NoProfile -ExecutionPolicy Bypass -File ./scripts/dev.ps1 -Lab voice",
+    "dev:cli": "pnpm --filter @agentic-labs/repo-cli build && pnpm --filter @agentic-labs/repo-cli exec node dist/cli.js",
+    "cli": "pnpm --filter @agentic-labs/repo-cli build && pnpm --filter @agentic-labs/repo-cli exec node dist/cli.js",
+    "screenshots": "node scripts/capture-screenshots.mjs",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "devDependencies": {
+    "playwright": "1.52.0",
+    "turbo": "^2.5.0",
+    "typescript": "^5.8.0"
+  }
+}

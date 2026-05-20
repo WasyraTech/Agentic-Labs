@@ -1,0 +1,35 @@
+{
+  "name": "web-delivery-squad",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3000 -H 127.0.0.1",
+    "predev": "pnpm --filter @agentic-labs/agents-core build",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@agentic-labs/agents-core": "workspace:*",
+    "@vetaui/atoms": "0.1.2",
+    "@vetaui/forms-kit": "0.1.2",
+    "@vetaui/foundations": "0.1.2",
+    "@vetaui/molecules": "0.1.2",
+    "@vetaui/organisms": "0.1.2",
+    "lucide-react": "^1.16.0",
+    "next": "^15.3.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "sonner": "^2.0.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "cross-env": "^7.0.3",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}
